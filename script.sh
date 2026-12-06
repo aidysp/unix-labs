@@ -3,7 +3,7 @@
 SHARED_DIR="/shared"
 LOCK_FILE="$SHARED_DIR/.lock"
 
-CONTAINER_ID=$(cat /proc/sys/kernel/random/uuid
+CONTAINER_ID=$(cat /proc/sys/kernel/random/uuid)
 COUNTER=0
 
 while true; do 
@@ -13,7 +13,7 @@ while true; do
     flock -x 9
     i=1
     while true; do 
-      FILENAME=$(printf "03d" "$i")
+      FILENAME=$(printf "%03d" "$i")
       FILEPATH="$SHARED_DIR/$FILENAME"
 
       if [ ! -e "$FILEPATH" ]; then
