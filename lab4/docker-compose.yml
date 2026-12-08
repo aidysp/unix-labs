@@ -1,0 +1,19 @@
+services:
+
+  broker:
+    image: redis:alpine
+
+
+  manager:
+    build: ./manager
+    ports:
+      - "8080:8080"
+    depends_on:
+      - broker
+
+
+  worker:
+    build: ./worker
+    depends_on:
+      - broker
+
